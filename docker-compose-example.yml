@@ -8,8 +8,7 @@
 #   docker compose -f docker-compose-live.yml logs app     the logs (also in data/logs/, which survives upgrades)
 #   docker compose -f docker-compose-live.yml exec app artisan <command>   run artisan (always as the app user)
 #
-# A new site has no users. Make the first login, or bring the tktask site over:
-#   docker compose -f docker-compose-live.yml exec app artisan tkcrm:create-user you@example.com
+# A new site has no users. Open it to make the first login in the browser, or bring the tktask site over:
 #   docker compose -f docker-compose-live.yml exec app artisan tkcrm:import-tktask --data=/app/data/tktask-data
 #   docker compose -f docker-compose-live.yml exec app artisan tkcrm:verify-import
 #

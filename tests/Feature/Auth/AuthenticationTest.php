@@ -14,6 +14,8 @@ class AuthenticationTest extends TestCase
 
     public function test_the_login_screen_uses_the_guest_layout(): void
     {
+        User::factory()->create();
+
         $this->get('/login')
             ->assertOk()
             ->assertSee('account-pages', false)
@@ -64,6 +66,8 @@ class AuthenticationTest extends TestCase
 
     public function test_a_failed_login_shows_the_error_and_keeps_the_email(): void
     {
+        User::factory()->create();
+
         $this->followingRedirects()
             ->from('/login')
             ->post('/login', ['email' => 'nobody@example.com', 'password' => 'password'])

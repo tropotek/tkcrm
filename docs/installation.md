@@ -8,12 +8,20 @@ into a directory of its own as `docker-compose-live.yml` and start it:
 mkdir tkcrm && cd tkcrm
 curl -fsSLo docker-compose-live.yml https://raw.githubusercontent.com/tropotek/tkcrm/main/docker-compose-example.yml
 docker compose -f docker-compose-live.yml up -d
+```
+
+Open http://localhost:8080. A new site asks you to make its first login there, and that page is gone
+once there is one. Do it before the site can be reached by anyone else: until then, whoever opens
+it first makes the login.
+
+There is no other registration, and every login sees and does everything. To make another, or the
+first from the command line instead:
+
+```bash
 docker compose -f docker-compose-live.yml exec app artisan tkcrm:create-user you@example.com
 ```
 
-`tkcrm:create-user` asks for a password (or takes `--name`, `--password` and `--timezone`). Then
-sign in at http://localhost:8080. There is no registration, and every login sees and does
-everything.
+It asks for a password (or takes `--name`, `--password` and `--timezone`).
 
 It starts two containers of the one image:
 

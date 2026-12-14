@@ -25,10 +25,13 @@ class RoutesNeedLoginTest extends TestCase
             'GET|HEAD login',
             'GET|HEAD mcp',
             'GET|HEAD reset-password/{token}',
+            // Both answer 404 once the site has a login (SetupTest).
+            'GET|HEAD setup',
             'GET|HEAD up',
             'POST forgot-password',
             'POST login',
             'POST reset-password',
+            'POST setup',
         ], $open);
     }
 

@@ -16,10 +16,9 @@ Copy [`docker-compose-example.yml`](docker-compose-example.yml) into an empty di
 
 ```sh
 docker compose -f docker-compose-live.yml up -d
-docker compose -f docker-compose-live.yml exec app artisan tkcrm:create-user you@example.com
 ```
 
-Open <http://localhost:8080>.
+Open <http://localhost:8080> and make your login.
 
 ## Documentation
 
