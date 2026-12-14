@@ -1,6 +1,7 @@
 {{--
     The add and edit form for a line typed onto an open invoice, in the shared dialog.
-    Choosing a product fills the code, description and price from it (GET /products/{id}/lookup);
+    The product is found by typing part of its name or code (resources/js/autocomplete.js).
+    Choosing one fills the code, description and price from it (GET /products/{id}/lookup);
     the product itself is not saved, so the line keeps what it was given whatever the product does later.
     Its fields are filled from the request when it comes back with errors, and from the line otherwise.
     The price is without GST: GST, when it is charged, is the invoice's.
@@ -9,7 +10,8 @@
     $posted = request()->isMethod('GET') ? null : request();
     $value = fn (string $field, mixed $saved) => $posted ? $posted->input($field) : $saved;
 
-    $products = App\Models\Product::query()->where('active', true)->orderByRaw('name COLLATE NOCASE')->get(['id', 'name', 'code']);
+    $products = App\Models\Product::query()->where('active', true)->orderByRaw('name COLLATE NOCASE')->get(['id', 'name', 'code'])
+        ->map(fn ($product) => ['id' => $product->id, 'label' => "{$product->name} ({$product->code})"]);
 @endphp
 
 <x-modal :title="$line->exists ? 'Edit line' : 'Add line'"
@@ -31,12 +33,19 @@
         }">
         <div class="mb-3">
             <label for="line_product" class="form-label">Product</label>
-            <select id="line_product" class="form-select" @change="fill($event.target.value)" @unless ($line->exists) autofocus @endunless>
-                <option value="">{{ $line->exists ? 'Fill again from a product…' : 'Choose a product to fill the line, or type it below…' }}</option>
-                @foreach ($products as $product)
-                    <option value="{{ $product->id }}">{{ $product->name }} ({{ $product->code }})</option>
-                @endforeach
-            </select>
+            {{-- It has no name, so what is typed here is never posted: only the fields it fills are. --}}
+            <div class="position-relative" x-data="autocomplete(@js($products))" @chosen="fill($event.detail.id)" @click.outside="close()" @focusout="if (! $el.contains($event.relatedTarget)) close()">
+                <input type="text" id="line_product" role="combobox" class="form-control" autocomplete="off" aria-autocomplete="list" aria-controls="line_product_list"
+                    placeholder="{{ $line->exists ? 'Fill again from a product: type its name or code…' : 'Type a name or code to fill the line, or leave it and fill the line below…' }}"
+                    x-bind="input" @unless ($line->exists) autofocus @endunless>
+                <div id="line_product_list" role="listbox" aria-label="Products" class="dropdown-menu w-100 overflow-auto" style="max-height: 15rem" x-ref="list" :class="{ show: open }">
+                    <template x-for="(option, index) in matches" :key="option.id">
+                        <button type="button" role="option" tabindex="-1" class="dropdown-item text-wrap" :id="`line_product_${option.id}`" :class="{ active: index === at }" :aria-selected="index === at"
+                            x-text="option.label" @mousedown.prevent @click="choose(option)"></button>
+                    </template>
+                    <span class="dropdown-item-text text-muted" x-show="! matches.length">No product matches. Fill the line below by hand.</span>
+                </div>
+            </div>
         </div>
 
         <div class="row">

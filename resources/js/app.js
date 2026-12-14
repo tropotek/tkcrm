@@ -11,6 +11,7 @@ import Alpine from 'alpinejs';
 import './modal';
 import './notifications';
 import './charts';
+import autocomplete from './autocomplete';
 
 window.htmx = htmx;
 window.Alpine = Alpine;
@@ -32,4 +33,5 @@ document.addEventListener('htmx:configRequest', (event) => {
     }
 });
 
+Alpine.data('autocomplete', autocomplete);
 Alpine.start();
