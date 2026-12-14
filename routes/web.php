@@ -13,6 +13,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\InvoiceEmailController;
 use App\Http\Controllers\InvoiceLineController;
+use App\Http\Controllers\InvoicePurchaseOrderController;
 use App\Http\Controllers\InvoiceReminderController;
 use App\Http\Controllers\JobRunController;
 use App\Http\Controllers\MailLogController;
@@ -63,6 +64,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/invoices/{invoice}/preview', [InvoiceController::class, 'preview'])->name('invoices.preview');
     Route::get('/invoices/{invoice}/pdf', [InvoiceController::class, 'pdf'])->name('invoices.pdf');
     Route::get('/invoices/{invoice}/task-list', [InvoiceController::class, 'taskList'])->name('invoices.task-list');
+    Route::get('/invoices/{invoice}/purchase-order', [InvoicePurchaseOrderController::class, 'edit'])->name('invoices.purchase-order.edit');
+    Route::put('/invoices/{invoice}/purchase-order', [InvoicePurchaseOrderController::class, 'update'])->name('invoices.purchase-order.update');
     Route::post('/invoices/{invoice}/issue', [InvoiceController::class, 'issue'])->name('invoices.issue');
     Route::post('/invoices/{invoice}/reopen', [InvoiceController::class, 'reopen'])->name('invoices.reopen');
     Route::get('/invoices/{invoice}/cancel', [InvoiceController::class, 'confirmCancel'])->name('invoices.cancel.confirm');

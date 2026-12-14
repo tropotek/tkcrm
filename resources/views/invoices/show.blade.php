@@ -1,8 +1,8 @@
 {{--
     An invoice's own page: who it is for, its lines and totals, its payments, and the client's
     other unpaid invoices. While it is open its details and lines are changed in the shared dialog;
-    once issued it is read-only here, until it is re-opened, which only an unpaid invoice with no
-    payment can be.
+    once issued only its purchase order can change here, until it is re-opened, which only an unpaid
+    invoice with no payment can be.
     $totals: its App\Invoices\InvoiceTotals, stored once issued and worked out from the lines until then.
     $unpaid: the client's other unpaid invoices.
     $hasTaskList: it has lines that came from tasks, so there is a task list PDF to go with it.
@@ -80,7 +80,12 @@
                         </dd>
 
                         <dt class="col-sm-5">Purchase order</dt>
-                        <dd class="col-sm-7">{{ $invoice->purchase_order ?? '—' }}</dd>
+                        <dd class="col-sm-7">
+                            {{ $invoice->purchase_order ?? '—' }}
+                            @if ($invoice->canChangePurchaseOrder())
+                                <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline" hx-get="{{ route('invoices.purchase-order.edit', $invoice) }}" hx-target="#app-modal-content">{{ $invoice->purchase_order ? 'Change' : 'Add' }}</button>
+                            @endif
+                        </dd>
 
                         @if ($invoice->issued_on)
                             <dt class="col-sm-5">Issued</dt>

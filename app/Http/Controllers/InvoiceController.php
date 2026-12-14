@@ -16,7 +16,7 @@ use Illuminate\View\View;
 
 /**
  * The invoice list, and an invoice's own page. While it is open its details and lines can change, each in the shared
- * dialog; once it is issued the page only shows it.
+ * dialog; once it is issued the page only shows it, but for its purchase order (InvoicePurchaseOrderController).
  */
 class InvoiceController extends Controller
 {

@@ -144,6 +144,15 @@ class Invoice extends Model
     }
 
     /**
+     * An issued invoice's purchase order can still be set, because clients send theirs late. It changes
+     * no figure. An open invoice has it in its details, and a cancelled one is left as it was.
+     */
+    public function canChangePurchaseOrder(): bool
+    {
+        return in_array($this->status(), [InvoiceStatus::Unpaid, InvoiceStatus::Paid], true);
+    }
+
+    /**
      * Only the invoices with a status, by the same rules as status().
      *
      * @param  Builder<self>  $query
