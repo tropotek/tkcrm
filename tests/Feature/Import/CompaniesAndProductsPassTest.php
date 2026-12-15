@@ -227,4 +227,17 @@ class CompaniesAndProductsPassTest extends TestCase
         $this->assertSame([1, 9900], [Product::count(), Product::sole()->price->inCents()]);
         $this->assertSame(1, ProductCategory::count());
     }
+
+    public function test_company_notes_and_product_descriptions_written_in_tktasks_editor_come_over_as_plain_text(): void
+    {
+        $this->company(17, ['notes' => '<p>Pays on time.</p><p>Ring <strong>Kim</strong> first.</p>', 'address' => "1 Mill Lane\nKyneton"]);
+        $this->category(2);
+        $this->product(40, ['description' => '<p>Shared hosting &amp; email</p>', 'notes' => 'Renews in July']);
+
+        (new CompaniesPass)->run($this->context());
+        (new ProductsPass)->run($this->context());
+
+        $this->assertSame(["Pays on time.\n\nRing Kim first.", "1 Mill Lane\nKyneton"], [Company::sole()->notes, Company::sole()->address]);
+        $this->assertSame(['Shared hosting & email', 'Renews in July'], [Product::sole()->description, Product::sole()->notes]);
+    }
 }

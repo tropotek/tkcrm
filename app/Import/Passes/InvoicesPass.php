@@ -97,7 +97,7 @@ class InvoicesPass implements Pass
                 'due_on' => $issuedOn === null ? null : date('Y-m-d 00:00:00', strtotime(substr($issuedOn, 0, 10)." +{$overdueDays} days")),
                 'paid_on' => $paidOn,
                 'cancelled_on' => $cancelledOn,
-                'notes' => CompaniesPass::text($row->notes),
+                'notes' => CompaniesPass::fromHtml($row->notes),
                 'gst_rate' => $open ? null : $tax,
                 // Shipping is a line here, so it is part of the sub-total. The total is tktask's own.
                 'subtotal' => $open ? null : (int) $row->sub_total + (int) $row->shipping,

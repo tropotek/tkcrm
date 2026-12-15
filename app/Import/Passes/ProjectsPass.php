@@ -42,7 +42,7 @@ class ProjectsPass implements Pass
                 'start_on' => self::day($row->start_on),
                 'end_on' => self::day($row->end_on),
                 'cancelled_on' => self::day($row->cancelled_on),
-                'description' => CompaniesPass::text($row->description),
+                'description' => CompaniesPass::fromHtml($row->description),
                 'notes' => CompaniesPass::text($row->notes),
                 'created_at' => $row->created,
                 'updated_at' => $row->modified ?? $row->created,

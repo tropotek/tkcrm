@@ -425,4 +425,14 @@ class InvoicesPassTest extends TestCase
 
         $this->assertSame([1, 1, 1, 500, 2042], [Invoice::count(), InvoiceLine::count(), Payment::count(), Task::sole()->invoice_line_id, InvoiceNumber::next()]);
     }
+
+    public function test_notes_written_in_tktasks_editor_come_over_as_plain_text(): void
+    {
+        $this->invoice(2041, ['notes' => '<p>Thanks for your business&nbsp;&amp; prompt payment.</p>']);
+        $this->item(500, 2041, 33000);
+
+        $this->import();
+
+        $this->assertSame('Thanks for your business & prompt payment.', Invoice::sole()->notes);
+    }
 }

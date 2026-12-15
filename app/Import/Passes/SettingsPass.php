@@ -9,6 +9,7 @@ use App\Import\Pass;
 use App\Mail\Placeholders;
 use App\Models\Company;
 use App\Models\Product;
+use App\Support\HtmlText;
 use App\Support\Settings as SettingsStore;
 
 /**
@@ -132,16 +133,14 @@ class SettingsPass implements Pass
      */
     public static function plainText(string $html, array $placeholders): string
     {
-        $text = preg_replace(['#<br\s*/?>#i', '#</(p|div|h[1-6]|li|tr)>#i'], ["\n", "\n\n"], $html);
-        $text = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $text = str_replace(["\r\n", "\r", "\u{a0}"], ["\n", "\n", ' '], $text);
+        $text = HtmlText::toPlain(str_replace(["\r\n", "\r"], "\n", $html));
 
         foreach ($placeholders as $from => $to) {
             $text = str_replace('{'.$from.'}', $to === '' ? '' : '{'.$to.'}', $text);
         }
 
-        // Tidy what the markup left: trailing spaces, and more than one blank line in a row.
-        $text = preg_replace(['/[ \t]+\n/', '/\n[ \t]+/', '/\n{3,}/'], ["\n", "\n", "\n\n"], (string) $text);
+        // A placeholder taken out can leave spaces or a blank line behind.
+        $text = preg_replace(['/^[ \t]+|[ \t]+$/m', '/\n{3,}/'], ['', "\n\n"], $text);
 
         return trim((string) $text);
     }

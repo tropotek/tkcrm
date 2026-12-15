@@ -141,6 +141,7 @@ cannot write.
 | Command | What |
 |---|---|
 | `tkcrm:create-user you@example.com` | make a login |
+| `tkcrm:html-to-text` | make plain text of the HTML an earlier import left in notes and comments (`--dry-run` to count first) |
 | `tkcrm:bill-recurring` | add a line for each due recurring item to its client's open invoice, now. Sends nothing |
 | `tkcrm:send-review-digest` | email every login what is waiting for review, if anything is |
 | `tkcrm:check-sites` | check every watched site now |

@@ -5,6 +5,7 @@ namespace App\Import\Passes;
 use App\Enums\CompanyType;
 use App\Import\ImportContext;
 use App\Import\Pass;
+use App\Support\HtmlText;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -54,7 +55,7 @@ class CompaniesPass implements Pass
                 'email' => $this->email($context, $row, 'email'),
                 'accounts_email' => $this->email($context, $row, 'accounts_email'),
                 'address' => self::text($row->address),
-                'notes' => self::text($row->notes),
+                'notes' => self::fromHtml($row->notes),
                 'active' => (bool) $row->active,
                 'created_at' => $row->created,
                 'updated_at' => $row->modified ?? $row->created,
@@ -95,6 +96,14 @@ class CompaniesPass implements Pass
         $website = self::text($value);
 
         return $website === null || preg_match('#^https?://#i', $website) ? $website : 'https://'.$website;
+    }
+
+    /**
+     * A field tktask's editor wrote, as plain text (App\Support\HtmlText). Nothing in it is none.
+     */
+    public static function fromHtml(mixed $value): ?string
+    {
+        return self::text(HtmlText::toPlain((string) $value));
     }
 
     /**

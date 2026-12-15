@@ -86,7 +86,7 @@ class TasksPass implements Pass
                 'project_id' => $project === 0 ? null : $project,
                 'task_category_id' => $categories->has((int) $row->task_category_id) ? $row->task_category_id : $this->uncategorised($row),
                 'subject' => trim((string) $row->subject),
-                'comments' => CompaniesPass::text($row->comments),
+                'comments' => CompaniesPass::fromHtml($row->comments),
                 'priority' => ($priority ?? TaskPriority::None)->value,
                 'estimated_minutes' => max(0, (int) $row->minutes),
                 // TIMESTAMP columns: already UTC.
@@ -136,7 +136,7 @@ class TasksPass implements Pass
                 'started_at' => TktaskSource::moment($row->start_at),
                 'minutes' => max(0, (int) $row->minutes),
                 'rate' => (int) $prices[(int) $row->product_id],
-                'comment' => CompaniesPass::text($row->comment),
+                'comment' => CompaniesPass::fromHtml($row->comment),
                 'created_at' => $row->created,
                 'updated_at' => $row->modified ?? $row->created,
             ]);

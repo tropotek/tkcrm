@@ -251,4 +251,19 @@ class ProjectsAndTasksPassTest extends TestCase
 
         $this->assertSame([1, 1, 1, 1], [Project::count(), Task::count(), TaskLog::count(), TaskCategory::count()]);
     }
+
+    public function test_what_was_written_in_tktasks_editor_comes_over_as_plain_text(): void
+    {
+        $this->tktaskRows('project', [self::TIMES + ['project_id' => 4, 'company_id' => 3, 'name' => 'Online ordering', 'quote' => 0, 'description' => '<p>Orders <em>on</em> the site</p>']]);
+        $this->task(41, ['comments' => '<p>With validation:</p><ul><li>email</li><li>phone</li></ul>']);
+        $this->log(100, 41, ['comment' => '<p>Form fields<br>and tests</p>']);
+
+        (new ProjectsPass)->run($this->context());
+        (new TasksPass)->run($this->context());
+
+        $this->assertSame(
+            ['Orders on the site', "With validation:\n\n- email\n- phone", "Form fields\nand tests"],
+            [Project::sole()->description, Task::sole()->comments, TaskLog::sole()->comment],
+        );
+    }
 }

@@ -72,7 +72,7 @@ class ProductsPass implements Pass
                 'code' => $code,
                 'price' => (int) $row->price,
                 'cycle' => ($cycle ?? Cycle::Each)->value,
-                'description' => CompaniesPass::text($row->description),
+                'description' => CompaniesPass::fromHtml($row->description),
                 'notes' => CompaniesPass::text($row->notes),
                 'active' => (bool) $row->active,
                 'created_at' => $row->created,

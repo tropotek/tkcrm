@@ -47,6 +47,17 @@ active staff, and site checks older than 90 days.
 
 Passwords come over as they are: each login signs in with its tktask password.
 
+What tktask's editor kept as HTML (company notes, product and project descriptions, invoice notes,
+task comments and time log comments) comes over as plain text: paragraphs and line breaks are kept,
+a list item becomes a line starting "- ", and a link keeps its address in brackets. A site imported
+with an earlier version still has the markup in those fields; this turns it into plain text, once,
+and `--dry-run` first says how many it would change:
+
+```bash
+docker compose -f docker-compose-live.yml exec app artisan tkcrm:html-to-text --dry-run
+docker compose -f docker-compose-live.yml exec app artisan tkcrm:html-to-text
+```
+
 ## Check
 
 ```bash
